@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Workout Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><h1>Workout Tracker</h1><div class="row"><button id="mode"></button><button id="edit">My stats</button></div></header>
+<nav><button data-t="cal" class="on">Calendar</button><button data-t="food">Food</button><button data-t="prog">Progress</button></nav>
+<main>
+<section id="cal" class="cols">
+ <div><div class="row"><button id="prev" aria-label="Previous week">‹</button><h2 id="range" style="flex:1;text-align:center;margin:0"></h2><button id="next" aria-label="Next week">›</button></div><div class="week" id="week"></div></div>
+ <div id="detail"></div>
+</section>
+<section id="food" class="cols" hidden>
+ <div><div id="totals"></div><h2 style="margin-top:20px">My foods</h2><div id="mine"></div></div>
+ <div><h2>Add a meal</h2>
+  <input id="desc" placeholder="Search a food, or describe a meal" autocomplete="off" aria-label="Food or meal">
+  <div class="chips" id="chips"></div>
+  <div class="row"><button id="est">Estimate a description</button><button id="mk">Save as my food</button></div>
+  <div class="row"><label>Servings<input id="qty" type="number" min="0" step="0.25" value="1" inputmode="decimal"></label><label>Calories<input id="kc" type="number" min="0" inputmode="numeric"></label><label>Protein (g)<input id="pr" type="number" min="0" inputmode="numeric"></label></div>
+  <p class="note" id="found"></p>
+  <button class="go" id="add" style="width:100%">Add to today</button>
+  <p class="note">Tap a food to fill in one serving. For a description like “2 eggs, toast and a banana”, tap Estimate. All numbers are rough, so check labels and correct them before adding.</p>
+ </div>
+</section>
+<section id="prog" hidden>
+ <h2>Weekly weigh-in</h2>
+ <div class="row"><input id="bw" type="number" inputmode="decimal" placeholder="Weight in lb" aria-label="Weight in pounds"><button class="go" id="addw">Save</button></div>
+ <div id="weights"></div>
+ <h2 style="margin-top:24px">Lift history</h2>
+ <div id="lifts"></div>
+ <h2 style="margin-top:24px">Backup</h2>
+ <p class="note">Your data stays in this browser on this device. Download a backup before switching phones or clearing your browser.</p>
+ <div class="row"><button id="exp">Download backup</button><label class="note" style="flex:1">Restore<input id="imp" type="file" accept=".json,application/json"></label></div>
+</section>
+</main>
+<div id="setup" hidden><div>
+ <h1>Welcome! Let’s get your starting numbers.</h1>
+ <p>These set your daily calorie and protein targets.</p>
+ <div class="row"><label>Height (ft)<input id="ft" type="number" inputmode="numeric"></label><label>Inches<input id="in" type="number" inputmode="numeric"></label></div>
+ <div class="row"><label>Weight (lb)<input id="lb" type="number" inputmode="decimal"></label><label>Age<input id="age" type="number" inputmode="numeric"></label></div>
+ <div class="row"><label>Sex (for the formula)<select id="sex"><option value="F">Female</option><option value="M">Male</option></select></label><label>Goal<select id="goal"><option value="lose">Lose fat</option><option value="maintain">Maintain</option><option value="gain">Build muscle</option></select></label></div>
+ <label>Activity outside workouts<select id="act"><option value="1.375">Light (mostly sitting)</option><option value="1.55">Moderate (on your feet some)</option><option value="1.725">High (active job)</option></select></label>
+ <p class="note" id="err">Targets are estimates for adults. Under 18 gets a maintenance number only. Check with a doctor or dietitian if you are pregnant, breastfeeding, have a medical condition or have had a hard time with food.</p>
+ <button class="go" id="save" style="width:100%">Save and start</button>
+</div></div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
